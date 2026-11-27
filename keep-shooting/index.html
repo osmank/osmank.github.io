@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keep Shooting — Pull back. Let go. Swish.</title>
+<meta name="description" content="A stick-figure basketball game drawn in ink on paper. Pull back, let go, swish. Story levels, a daily challenge, online 1-on-1 and the CPU.">
+<meta property="og:title" content="Keep Shooting">
+<meta property="og:description" content="A stick-figure basketball game drawn in ink on paper. Pull back, let go, swish. Story levels, a daily challenge, online 1-on-1 and the CPU.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://osmank.github.io/keep-shooting/">
+<meta property="og:image" content="https://osmank.github.io/keep-shooting/icon.png">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#ECE8DE">
+<link rel="canonical" href="https://osmank.github.io/keep-shooting/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ECE8DE;--surface:#F4F1EA;--edge:rgba(31,29,26,.18);
+    --ink:#1f1d1a;--muted:rgba(31,29,26,.66);--accent:#B5523B;
+    --display:"Archivo",system-ui,sans-serif;
+    --serif:"Instrument Serif",Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--ink);font-family:var(--display);font-stretch:100%;
+    line-height:1.65;-webkit-font-smoothing:antialiased;
+    min-height:100vh;display:flex;flex-direction:column;
+  }
+  a{color:var(--ink);text-underline-offset:3px}
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .wrap{width:100%;max-width:680px;margin:0 auto;padding:0 24px}
+
+  /* ---- language ----
+     KOK ELEMANI HARIC. JS <html> uzerine lang="tr" yaziyor; kural body ile
+     sinirlandirilmazsa [lang="tr"] <html>in KENDISINI secip tum sayfayi gizler. */
+  body [lang="tr"]{display:none}
+  html[data-lang="tr"] body [lang="en"]{display:none}
+  html[data-lang="tr"] body [lang="tr"]{display:revert}
+  .mast-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .lang{
+    font-family:var(--display);font-weight:800;font-size:.78rem;letter-spacing:.14em;
+    color:var(--ink);background:transparent;border:2px solid var(--ink);border-radius:8px;
+    padding:5px 13px;cursor:pointer;
+  }
+  .lang:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .masthead{padding:32px 0 0}
+  .back{font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+  .back:hover{color:var(--ink)}
+  h1{font-weight:900;font-stretch:62%;text-transform:uppercase;font-size:clamp(40px,9vw,60px);
+    line-height:.95;margin:44px 0 10px;letter-spacing:.005em}
+  .sub{font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--muted);margin-bottom:30px}
+  h2{font-weight:800;font-size:1.15rem;margin:34px 0 10px;padding-top:24px;border-top:1px solid var(--edge)}
+  p+p{margin-top:13px}
+  ul{margin:12px 0 0 20px}
+  li{margin-bottom:7px}
+  code{font-size:.9em;background:rgba(31,29,26,.07);padding:1px 5px;border-radius:4px}
+  .card{
+    background:var(--surface);border:2.5px solid var(--ink);border-radius:14px;
+    padding:22px 24px;margin:26px 0;box-shadow:4px 4px 0 var(--ink);
+  }
+  .card p:first-child{font-weight:800;margin-bottom:8px}
+  .muted{color:var(--muted);font-size:.95rem}
+  .mail{font-weight:700;word-break:break-all}
+  footer{margin-top:auto;padding:34px 0 44px;border-top:1px solid var(--edge)}
+  .foot{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;font-size:.8rem;color:var(--muted)}
+  .foot a{color:var(--muted)}
+  .hero{text-align:center;padding:36px 0 10px}
+  .icon{border-radius:26px;border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);display:inline-block}
+  .logo{font-weight:900;font-stretch:62%;text-transform:uppercase;font-size:clamp(54px,13vw,84px);line-height:.92;margin:22px 0 6px}
+  .hero .sub{margin-bottom:10px}
+  .status{font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap mast-row">
+    <a class="back" href="/">← osmank</a>
+    <button class="lang" id="langBtn" type="button" aria-label="Change language">EN</button>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="hero">
+  <img class="icon" src="icon.png" width="120" height="120" alt="Keep Shooting app icon">
+  <p class="logo">Keep Shooting</p>
+  <p class="sub" lang="en">Another day. Keep shooting.</p>
+  <p class="sub" lang="tr">Bugün de atmaya devam.</p>
+  <p class="status" lang="en">iPhone · Coming soon to the App Store</p>
+  <p class="status" lang="tr">iPhone · Yakında App Store'da</p>
+</div>
+
+<div lang="en">
+  <h2>Pull back. Let go. Swish.</h2>
+  <p>A stick-figure basketball game drawn in ink on paper. Drag back from the ball, aim the arc and release: the same 210-point pull is full power on every phone, so everyone plays the same game. Wind, moving hoops, tight rims and a defender who jumps make every level a different shot.</p>
+
+  <h2>Levels with a story</h2>
+  <p>Ten story chapters told as comics, from an empty court to the final. Every round ends with its own comic of your shots, and the last ball of a rack is a gold money ball worth double.</p>
+
+  <h2>Play someone</h2>
+  <p>Online 1-on-1 with a quick match or a room code, the CPU at three levels, or a friend on the same phone. A new daily challenge every day, arcade modes with weekly leaderboards, and a rank road from Rookie to Hall of Famer.</p>
+
+  <h2>Fair by design</h2>
+  <p>Balls, courts and looks are never sold: they unlock with rank, stars and badges. Rewarded ads are always your choice. The Club ($6.99, once) turns off full-screen ads and opens unlimited online versus.</p>
+
+  <p style="margin-top:30px"><a href="support.html">Support</a> · <a href="privacy.html">Privacy Policy</a></p>
+</div>
+<div lang="tr">
+  <h2>Geri çek. Bırak. Swish.</h2>
+  <p>Kâğıda mürekkeple çizilmiş, çöp adamlı bir basket oyunu. Toptan geri çek, yayı ayarla ve bırak: 210 puanlık aynı çekiş her telefonda tam güç, yani herkes aynı oyunu oynuyor. Rüzgâr, hareketli potalar, dar çemberler ve zıplayan bir savunmacı her seviyeyi başka bir atış yapıyor.</p>
+
+  <h2>Hikâyeli seviyeler</h2>
+  <p>Boş bir sahadan finale, çizgi roman olarak anlatılan on hikâye bölümü. Her tur senin atışlarından kendi çizgi romanıyla bitiyor; destenin son topu iki kat değerinde altın top.</p>
+
+  <h2>Biriyle oyna</h2>
+  <p>Hızlı maç ya da oda koduyla online bire bir, üç seviyeli CPU ya da aynı telefonda bir arkadaş. Her gün yeni bir günlük meydan okuma, haftalık sıralamalı arcade modları ve Çaylak'tan Ölümsüz'e bir rütbe yolu.</p>
+
+  <h2>Adil tasarım</h2>
+  <p>Toplar, sahalar ve görünümler asla satılmıyor: rütbe, yıldız ve rozetlerle açılıyor. Ödüllü reklamlar her zaman senin tercihin. Kulüp (bir kerelik 6,99 $) tam sayfa reklamları kapatıyor ve sınırsız online Kapışma açıyor.</p>
+
+  <p style="margin-top:30px"><a href="support.html">Destek</a> · <a href="privacy.html">Gizlilik Politikası</a></p>
+</div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Osman Kose</span>
+    <span><a href="support.html">Support</a> · <a href="privacy.html">Privacy</a> · <a href="/"><span lang="en">All games</span><span lang="tr">Tüm oyunlar</span></a></span>
+  </div>
+</footer>
+
+<script>
+// Ayni dil anahtari — secim tum Keep Shooting sayfalarinda ortak (localStorage).
+(function () {
+  var KEY = 'keepshooting.lang';
+  var btn = document.getElementById('langBtn');
+  function apply(l) {
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('lang', l);
+    btn.textContent = l === 'tr' ? 'TR' : 'EN';
+  }
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  apply(saved || ((navigator.language || 'en').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en'));
+  btn.addEventListener('click', function () {
+    var next = document.documentElement.getAttribute('data-lang') === 'tr' ? 'en' : 'tr';
+    apply(next);
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+  });
+})();
+</script>
+
+</body>
+</html>
