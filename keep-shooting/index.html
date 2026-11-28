@@ -74,25 +74,29 @@
   .hero .sub{margin-bottom:10px}
   .status{font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&display=swap">
+<link rel="stylesheet" href="/studio.css">
+<style>:root{--st-accent:#B5523B}</style>
 </head>
 <body>
 
 <header class="masthead">
   <div class="wrap mast-row">
-    <a class="back" href="/">← osmank</a>
+    <nav class="st-crumb" aria-label="Breadcrumb"><a class="st-mark" href="/">Indie <i>Games</i></a><span class="st-sep" aria-hidden="true">/</span><a class="st-game" href="./"><img src="/icons/keep-shooting.png" alt="" width="22" height="22"><span>Keep Shooting</span></a></nav>
     <button class="lang" id="langBtn" type="button" aria-label="Change language">EN</button>
   </div>
 </header>
 
 <main class="wrap">
 <div class="hero">
-  <img class="icon" src="icon.png" width="120" height="120" alt="Keep Shooting app icon">
+  <img class="icon st-glow" src="icon.png" width="120" height="120" alt="Keep Shooting app icon">
   <p class="logo">Keep Shooting</p>
   <p class="sub" lang="en">Another day. Keep shooting.</p>
   <p class="sub" lang="tr">Bugün de atmaya devam.</p>
   <p class="status" lang="en">iPhone · Coming soon to the App Store</p>
   <p class="status" lang="tr">iPhone · Yakında App Store'da</p>
 </div>
+<div class="st-shots"><img src="/shots/keep-shooting/1.jpg" alt="Keep Shooting screenshot: pull back and let it fly" width="540" height="1170"><img src="/shots/keep-shooting/2.jpg" alt="Keep Shooting screenshot: every round becomes a comic" width="540" height="1170" loading="lazy"><img src="/shots/keep-shooting/3.jpg" alt="Keep Shooting screenshot: online 1v1" width="540" height="1170" loading="lazy"></div>
 
 <div lang="en">
   <h2>Pull back. Let go. Swish.</h2>
@@ -127,8 +131,12 @@
 </main>
 
 <footer>
+  <div class="wrap st-more">
+    <p class="st-k"><span lang="en">More games</span><span lang="tr">Diğer oyunlar</span></p>
+    <div class="st-icons"><a href="/noslow/"><img src="/icons/noslow.png" alt="" width="58" height="58"><span>NOSLOW</span></a><a href="https://apps.apple.com/app/id6763640635"><img src="/icons/cosmos-jumper.png" alt="" width="58" height="58"><span>Cosmos Jumper</span></a><a href="/pendra/"><img src="/icons/pendra.png" alt="" width="58" height="58"><span>PENDRA</span></a><a href="/lissaloop/"><img src="/icons/lissaloop.png" alt="" width="58" height="58"><span>Lissaloop</span></a></div>
+  </div>
   <div class="wrap foot">
-    <span>© 2026 Osman Kose</span>
+    <span>© 2026</span>
     <span><a href="support.html">Support</a> · <a href="privacy.html">Privacy</a> · <a href="/"><span lang="en">All games</span><span lang="tr">Tüm oyunlar</span></a></span>
   </div>
 </footer>

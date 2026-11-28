@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PENDRA — Swing. Release. Fly.</title>
-<meta name="description" content="PENDRA is a one-touch swing game scored like golf. Every level has a par — the fewest ropes a clean route needs. 90 hand-tuned levels across 9 regions. By Osman Kose.">
+<title>PENDRA — Freeze. Tap. Roll.</title>
+<meta name="description" content="PENDRA is a one-touch physics puzzle for iPhone. Freeze up to three pieces, tap Embi, and roll the little ember home to the fire.">
 <meta name="theme-color" content="#0a0e1c">
 <link rel="canonical" href="https://osmank.github.io/pendra/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="PENDRA — Swing. Release. Fly.">
-<meta property="og:description" content="A one-touch swing game scored like golf. 90 hand-tuned levels across 9 regions.">
+<meta property="og:title" content="PENDRA — Freeze. Tap. Roll.">
+<meta property="og:description" content="Freeze up to three pieces, tap Embi, and roll the little ember home to the fire.">
 <meta property="og:url" content="https://osmank.github.io/pendra/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -75,7 +75,7 @@
   .lang:hover{border-color:var(--muted)}
 
   /* ---- hero ---- */
-  .hero{padding:52px 0 60px}
+  .hero{padding-top:52px;padding-bottom:60px}
   .eyebrow{
     font-family:var(--mono);font-size:.72rem;letter-spacing:.42em;
     text-transform:uppercase;color:var(--muted);margin-bottom:22px;
@@ -179,7 +179,11 @@
     font-size:.92rem;letter-spacing:.02em;text-decoration:none;
     padding:12px 22px;border-radius:2px;transform:skewX(-8deg);
   }
+  .logo-img{margin:4px 0 22px;line-height:0}
+  .logo-img img{display:block;width:min(440px,92%);height:auto;filter:drop-shadow(0 10px 30px rgba(255,140,60,.28))}
   .btn > span{display:inline-block;transform:skewX(8deg)}
+  /* the rule above beats the language switch on equal specificity: hide the other language here too */
+  html:not([data-lang="tr"]) .btn > span[lang="tr"],html[data-lang="tr"] .btn > span[lang="en"]{display:none}
   .btn-primary{background:var(--rope);color:#1a1405}
   .btn-primary[aria-disabled="true"]{background:var(--edge);color:var(--muted);cursor:default}
   .btn-ghost{border:1px solid var(--edge);color:var(--ink)}
@@ -200,226 +204,155 @@
   }
   @media (prefers-reduced-motion:reduce){*{animation:none !important}}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&display=swap">
+<link rel="stylesheet" href="/studio.css">
+<style>:root{--st-accent:#6FE3FF}</style>
 </head>
 <body>
 
 <header class="masthead">
   <div class="wrap mast-row">
-    <a class="back" href="/">← Osman Kose</a>
+    <nav class="st-crumb" aria-label="Breadcrumb"><a class="st-mark" href="/">Indie <i>Games</i></a><span class="st-sep" aria-hidden="true">/</span><a class="st-game" href="./"><img src="/icons/pendra.png" alt="" width="22" height="22"><span>PENDRA</span></a></nav>
     <button class="lang" id="langBtn" type="button" aria-label="Change language">EN</button>
   </div>
 </header>
 
 <main>
   <div class="wrap hero">
-    <p class="eyebrow"><b class="s1">Swing</b> · <b class="s2">Release</b> · <b class="s3">Fly</b></p>
-    <h1 class="logo"><span class="top">PENDRA</span><span class="bot" aria-hidden="true">PENDRA</span><i aria-hidden="true"></i></h1>
-    <p class="tagline" lang="en">A one-touch swing game for iPhone, scored like golf. Throw a rope, build momentum, <strong>let go at the right moment</strong>. There is no jump button — everything you do comes from one touch, held or released.</p>
-    <p class="tagline" lang="tr">iPhone için bir sarkaç fiziği oyunu. İp at, hız kazan, <strong>doğru anda bırak</strong>. Zıplama düğmesi yok — yaptığın her şey tek bir dokunuştan çıkıyor: basılı tut ya da bırak.</p>
-
-    <!-- Every shape here is computed from the game's own drawing code, not
-         eyeballed: the saw path from drawSawBody() (14 asymmetric teeth, 3
-         expansion slots, arbor), the anchor from the collar/rim/diamond stack.
-         The gravity well and portal are deliberately ABSENT — they cannot be
-         reproduced faithfully in static SVG (7 in-flowing particles, a vortex),
-         and an approximation would be worse than leaving them out. -->
-    <div class="scene">
-      <svg viewBox="0 0 680 300" role="img" aria-label="A white ball swings on an amber rope from a cyan anchor, past a red circular saw.">
-        <defs>
-          <filter id="glow" x="-90%" y="-90%" width="280%" height="280%">
-            <feGaussianBlur stdDeviation="6" result="b"/>
-            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-          </filter>
-          <filter id="softglow" x="-90%" y="-90%" width="280%" height="280%">
-            <feGaussianBlur stdDeviation="9"/>
-          </filter>
-        </defs>
-
-        <g stroke="#788cc8" stroke-width="1">
-          <path stroke-opacity=".045" d="M0 50H680M0 100H680M0 150H680M0 250H680"/>
-          <path stroke-opacity=".045" d="M50 0V300M100 0V300M150 0V300M200 0V300M250 0V300M300 0V300M350 0V300M400 0V300M450 0V300M500 0V300M550 0V300M600 0V300M650 0V300"/>
-          <path stroke="#968cdc" stroke-opacity=".1" d="M0 200H680"/>
-        </g>
-
-        <g transform="translate(470,196)">
-          <g>
-            <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="2.6s" repeatCount="indefinite"/>
-            <path d="M20.8 0L25.12 6.69L19.89 6.07L18.74 9.02L19.73 16.93L15.29 14.1L12.97 16.26L10.43 23.82L7.66 19.34L4.63 20.28L-0.93 25.98L-1.49 20.75L-4.63 20.28L-12.11 23.01L-10.35 18.04L-12.97 16.26L-20.9 15.47L-17.15 11.77L-18.74 9.02L-25.54 4.87L-20.56 3.16L-20.8 0L-25.12 -6.69L-19.89 -6.07L-18.74 -9.02L-19.73 -16.93L-15.29 -14.1L-12.97 -16.26L-10.43 -23.82L-7.66 -19.34L-4.63 -20.28L0.93 -25.98L1.49 -20.75L4.63 -20.28L12.11 -23.01L10.35 -18.04L12.97 -16.26L20.9 -15.47L17.15 -11.77L18.74 -9.02L25.54 -4.87L20.56 -3.16Z" fill="#ff5964" filter="url(#softglow)" opacity=".55"/>
-            <path d="M20.8 0L25.12 6.69L19.89 6.07L18.74 9.02L19.73 16.93L15.29 14.1L12.97 16.26L10.43 23.82L7.66 19.34L4.63 20.28L-0.93 25.98L-1.49 20.75L-4.63 20.28L-12.11 23.01L-10.35 18.04L-12.97 16.26L-20.9 15.47L-17.15 11.77L-18.74 9.02L-25.54 4.87L-20.56 3.16L-20.8 0L-25.12 -6.69L-19.89 -6.07L-18.74 -9.02L-19.73 -16.93L-15.29 -14.1L-12.97 -16.26L-10.43 -23.82L-7.66 -19.34L-4.63 -20.28L0.93 -25.98L1.49 -20.75L4.63 -20.28L12.11 -23.01L10.35 -18.04L12.97 -16.26L20.9 -15.47L17.15 -11.77L18.74 -9.02L25.54 -4.87L20.56 -3.16Z" fill="#3a1119" stroke="#ff5964" stroke-width="2"/>
-            <path d="M15.14 5.53A16.12 16.12 0 0 1 11.19 11.61M-12.36 10.35A16.12 16.12 0 0 1 -15.64 3.89M-2.78 -15.88A16.12 16.12 0 0 1 4.46 -15.49" fill="none" stroke="#1d070c" stroke-width="2.34"/>
-            <circle r="7.8" fill="#8f2430" stroke="#ff5964" stroke-width="1.8"/>
-            <circle r="3.12" fill="#12040a"/>
-          </g>
-          <circle r="26" fill="none" stroke="#ff5964" stroke-opacity=".22" stroke-width="1.2"/>
-        </g>
-
-        <g transform="translate(200,56)">
-          <circle r="17" fill="none" stroke="#4ecdc4" stroke-width="3.5" filter="url(#softglow)" opacity=".5"/>
-          <g stroke="#4ecdc4" stroke-width="2.4" stroke-opacity=".9" fill="none">
-            <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="5.7s" repeatCount="indefinite"/>
-            <path d="M23 0A23 23 0 0 1 -0.54 22.99M-11.5 19.92A23 23 0 0 1 -19.64 -11.97M-11.5 -19.92A23 23 0 0 1 20.18 -11.03"/>
-          </g>
-          <circle r="16" fill="rgba(6,8,16,0.88)"/>
-          <circle r="17" fill="none" stroke="#4ecdc4" stroke-width="2.2"/>
-          <path d="M-16.42 -4.4A17 17 0 0 1 -3.82 -16.56" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1.6"/>
-          <path d="M0 -11L11 0L0 11L-11 0Z" fill="#4ecdc4" filter="url(#glow)"/>
-        </g>
-
-        <g transform="translate(330,120)" filter="url(#glow)">
-          <path d="M0 -13L13 0L0 13L-13 0Z" fill="#7bf1a8"/>
-        </g>
-
-        <g>
-          <animateTransform attributeName="transform" type="rotate"
-            values="-42 200 56; 42 200 56; -42 200 56" dur="3.4s"
-            calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1" repeatCount="indefinite"/>
-          <line x1="200" y1="56" x2="200" y2="216" stroke="#ffd166" stroke-width="2" stroke-opacity=".35" filter="url(#softglow)"/>
-          <line x1="200" y1="56" x2="200" y2="216" stroke="#ffd166" stroke-width="2.2"/>
-          <circle cx="200" cy="216" r="11" fill="#f5f7ff" filter="url(#glow)"/>
-        </g>
-      </svg>
-    </div>
-
+    <img class="st-hero-icon" src="/icons/pendra.png" alt="PENDRA app icon" width="96" height="96">
+    <p class="eyebrow"><b class="s1"><span lang="en">Freeze</span><span lang="tr">Dondur</span></b> · <b class="s2"><span lang="en">Tap</span><span lang="tr">Dokun</span></b> · <b class="s3"><span lang="en">Roll</span><span lang="tr">Yuvarla</span></b></p>
+    <h1 class="logo-img"><img src="logo.png" alt="PENDRA" width="800" height="324"></h1>
+    <p class="tagline" lang="en">A one-touch physics puzzle for iPhone. Freeze up to three pieces where they hang, tap Embi, and everything else falls away. <strong>Embi rolls only on what you froze</strong> — straight into the fire, if you chose well.</p>
+    <p class="tagline" lang="tr">iPhone için tek dokunuşlu bir fizik bulmacası. En fazla üç parçayı olduğu yerde dondur, Embi'ye dokun, gerisi dökülsün. <strong>Embi yalnız dondurduklarının üstünden yuvarlanır</strong> — doğru seçtiysen dosdoğru ocağa.</p>
+    <div class="st-shots"><img src="/shots/pendra/1.jpg" alt="PENDRA screenshot: freeze the right planks" width="540" height="1168"><img src="/shots/pendra/2.jpg" alt="PENDRA screenshot: frozen crates become steps" width="540" height="1168"><img src="/shots/pendra/3.jpg" alt="PENDRA screenshot: stones bounce and push" width="540" height="1168"></div>
     <div class="btns">
-      <a class="btn btn-primary" aria-disabled="true" href="#status"><span lang="en">Coming to the App Store</span><span lang="tr">Yakında App Store'da</span></a>
+      <a class="btn btn-primary" aria-disabled="true" href="#status"><span lang="en">In development</span><span lang="tr">Geliştiriliyor</span></a>
       <a class="btn btn-ghost" href="privacy.html"><span lang="en">Privacy Policy</span><span lang="tr">Gizlilik Politikası</span></a>
       <a class="btn btn-ghost" href="support.html"><span lang="en">Support</span><span lang="tr">Destek</span></a>
     </div>
   </div>
-
   <div class="wrap">
-
     <section>
       <p class="label" lang="en">The game</p>
       <p class="label" lang="tr">Oyun</p>
       <div lang="en">
-        <h2>One touch. Two verbs.</h2>
-        <p class="lede">Hold to throw a rope at the nearest anchor and swing. Let go, and the speed you built sends you flying. That is the whole control scheme — every level is built from those two verbs and the momentum you carry between them.</p>
-        <p>Each level has a <strong>par</strong>: the number of ropes a clean route needs. The portal stays shut until you hold three crystals — a level holds six, so <em>which three</em> you take is a route decision, because each one costs rope. Finish inside par for two stars, under it for three. Taking every crystal pays coins instead of a star: a separate path, a separate reward.</p>
+        <h2>Pick three. Let the rest fall.</h2>
+        <p class="lede">A scene hangs in the air: planks, crates, stones. Tap a piece and it freezes in place — up to three. Then tap Embi, the little ember. Everything you did not freeze drops away, and Embi rolls, bounces and slides on what is left.</p>
+        <p>Get Embi into the fire to clear the level. <strong>Stars come from how many frozen pieces Embi actually touches</strong> on its way — and a frozen piece it never touches costs you one. Most scenes have an obvious route and a clever one.</p>
       </div>
       <div lang="tr">
-        <h2>Tek dokunuş. İki fiil.</h2>
-        <p class="lede">Basılı tut, en yakın çengele ip atıp salın. Bırak, kazandığın hız seni uçursun. Kontrol şeması bundan ibaret — her level bu iki fiilden ve aralarında taşıdığın hızdan kuruluyor.</p>
-        <p>Her level'ın bir <strong>par</strong>'ı var: temiz bir rotanın kaç ip gerektirdiği. Portal üç kristal toplanmadan açılmıyor — levelda altı tane var, yani <em>hangi üçünü</em> aldığın bir rota kararı, çünkü her biri ip harcatıyor. Par içinde bitirmek iki yıldız, altında bitirmek üç. Hepsini toplamak yıldız değil COIN getiriyor: ayrı bir yol, ayrı bir ödül.</p>
+        <h2>Üçünü seç. Gerisi düşsün.</h2>
+        <p class="lede">Havada bir sahne asılı: kalaslar, kasalar, taşlar. Bir parçaya dokun, olduğu yerde donsun — en fazla üç tane. Sonra küçük kor Embi'ye dokun. Dondurmadığın her şey dökülür, Embi de kalanların üstünde yuvarlanır, seker, kayar.</p>
+        <p>Embi'yi ocağa ulaştır, seviye biter. <strong>Yıldızı, Embi'nin yolda gerçekten değdiği donmuş parça sayısı belirler</strong> — hiç değmediği donmuş parça ise bir yıldız götürür. Çoğu sahnenin bir bariz bir de akıllıca yolu var.</p>
       </div>
       <div class="stats" role="list">
-        <div class="stat" role="listitem"><b>90</b><span lang="en">Levels</span><span lang="tr">Level</span></div>
-        <div class="stat" role="listitem"><b>9</b><span lang="en">Regions</span><span lang="tr">Bölge</span></div>
-        <div class="stat" role="listitem"><b>270</b><span lang="en">Stars</span><span lang="tr">Yıldız</span></div>
+        <div class="stat" role="listitem"><b>3</b><span lang="en">Freezes at most</span><span lang="tr">En fazla dondurma</span></div>
+        <div class="stat" role="listitem"><b>1</b><span lang="en">Tap for Embi</span><span lang="tr">Embi'ye dokunuş</span></div>
+        <div class="stat" role="listitem"><b>1</b><span lang="en">Daily puzzle</span><span lang="tr">Günlük bulmaca</span></div>
       </div>
     </section>
-
     <section>
-      <p class="label" lang="en">How to read a level</p>
-      <p class="label" lang="tr">Level nasıl okunur</p>
+      <p class="label" lang="en">How to read a piece</p>
+      <p class="label" lang="tr">Parçalar nasıl okunur</p>
       <div lang="en">
-        <h2>Colour tells you the rule.</h2>
-        <p>Every object in PENDRA states what it does through colour alone. You never need a legend, and the game never explains twice.</p>
+        <h2>Every material moves Embi its own way.</h2>
+        <p>The puzzle is in what each piece does to a rolling ember. New pieces are introduced one at a time, the moment they first appear.</p>
       </div>
       <div lang="tr">
-        <h2>Kuralı renk söyler.</h2>
-        <p>PENDRA'daki her nesne ne yaptığını yalnızca rengiyle anlatır. Bir efsaneye ihtiyacın olmaz ve oyun hiçbir şeyi iki kez açıklamaz.</p>
+        <h2>Her malzeme Embi'yi kendi yolunca taşır.</h2>
+        <p>Bulmaca, her parçanın yuvarlanan bir kora ne yaptığında. Yeni parçalar ilk çıktıkları anda, tek tek tanıtılır.</p>
       </div>
       <ul class="laws">
         <li class="law">
-          <svg width="44" height="30" viewBox="0 0 44 30" aria-hidden="true">
-            <g transform="translate(22,15) scale(0.46)">
-              <path fill="#3a1119" stroke="#ff5964" stroke-width="4"
-                d="M20.8 0L25.12 6.69L19.89 6.07L18.74 9.02L19.73 16.93L15.29 14.1L12.97 16.26L10.43 23.82L7.66 19.34L4.63 20.28L-0.93 25.98L-1.49 20.75L-4.63 20.28L-12.11 23.01L-10.35 18.04L-12.97 16.26L-20.9 15.47L-17.15 11.77L-18.74 9.02L-25.54 4.87L-20.56 3.16L-20.8 0L-25.12 -6.69L-19.89 -6.07L-18.74 -9.02L-19.73 -16.93L-15.29 -14.1L-12.97 -16.26L-10.43 -23.82L-7.66 -19.34L-4.63 -20.28L0.93 -25.98L1.49 -20.75L4.63 -20.28L12.11 -23.01L10.35 -18.04L12.97 -16.26L20.9 -15.47L17.15 -11.77L18.74 -9.02L25.54 -4.87L20.56 -3.16Z"/>
-            </g>
-          </svg>
+          <svg width="44" height="30" viewBox="0 0 44 30" aria-hidden="true"><rect x="4" y="11" width="36" height="9" rx="3" fill="#8fe6f0" stroke="#e6fbff" stroke-width="1.2"/><path d="M12 11l3 4.5-3 4.5M26 11l3 4.5-3 4.5" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.1"/></svg>
           <div>
-            <p class="law-t" style="color:var(--saw)"><span lang="en">Red kills</span><span lang="tr">Kırmızı öldürür</span></p>
-            <p class="law-d" lang="en">Saws and orbiting blades. Contact ends the run.</p>
-            <p class="law-d" lang="tr">Testereler ve yörünge bıçakları. Temas turu bitirir.</p>
+            <p class="law-t" style="color:var(--anchor)"><span lang="en">Ice plank</span><span lang="tr">Buz kalas</span></p>
+            <p class="law-d" lang="en">Slippery. Embi slides fast and far.</p>
+            <p class="law-d" lang="tr">Kaygan. Embi hızlı ve uzağa kayar.</p>
           </div>
         </li>
         <li class="law">
-          <svg width="44" height="30" viewBox="0 0 44 30" aria-hidden="true">
-            <g transform="translate(22,15)" fill="none" stroke="#ff9f1c" stroke-width="2">
-              <path d="M11 0A11 11 0 0 1 -2.86 10.62M-5.5 9.53A11 11 0 0 1 -9.4 -5.72M-5.5 -9.53A11 11 0 0 1 9.65 -5.28"/>
-              <path d="M0 -5L5 0L0 5L-5 0Z" fill="#ff9f1c" stroke="none"/>
-            </g>
-          </svg>
+          <svg width="44" height="30" viewBox="0 0 44 30" aria-hidden="true"><rect x="6" y="9" width="32" height="5" rx="2" fill="#ffd166"/><path d="M10 14l4 7 4-7 4 7 4-7 4 7 4-7" fill="none" stroke="#ffd166" stroke-width="1.6"/></svg>
           <div>
-            <p class="law-t" style="color:var(--shear)"><span lang="en">Orange takes your rope</span><span lang="tr">Turuncu ipini alır</span></p>
-            <p class="law-d" lang="en">Rusted anchors break after a single use. You keep moving; you just cannot hold on.</p>
-            <p class="law-d" lang="tr">Paslı çengeller tek kullanımda kırılır. Hareket etmeye devam edersin, sadece tutunamazsın.</p>
+            <p class="law-t" style="color:var(--rope)"><span lang="en">Spring board</span><span lang="tr">Yaylı tahta</span></p>
+            <p class="law-d" lang="en">Throws Embi up high — over gaps the others cannot bridge.</p>
+            <p class="law-d" lang="tr">Embi'yi yükseğe fırlatır — başka parçaların kapatamadığı boşlukların üstünden.</p>
           </div>
         </li>
         <li class="law">
-          <svg width="44" height="30" viewBox="0 0 44 30" aria-hidden="true">
-            <path d="M22 2L33 15L22 28L11 15Z" fill="#7bf1a8"/>
-          </svg>
+          <svg width="44" height="30" viewBox="0 0 44 30" aria-hidden="true"><rect x="5" y="10" width="34" height="11" rx="5.5" fill="#8a5a33"/><circle cx="36" cy="15.5" r="4" fill="#c99a62" stroke="#6d4424"/></svg>
           <div>
-            <p class="law-t" style="color:var(--crystal)"><span lang="en">Green helps</span><span lang="tr">Yeşil yardım eder</span></p>
-            <p class="law-d" lang="en">Crystals to collect, bumpers that give energy back.</p>
-            <p class="law-d" lang="tr">Toplanacak kristaller, enerji geri veren tamponlar.</p>
+            <p class="law-t" style="color:var(--shear)"><span lang="en">Log</span><span lang="tr">Kütük</span></p>
+            <p class="law-d" lang="en">Rough. It brakes Embi before a drop.</p>
+            <p class="law-d" lang="tr">Pürüzlü. Bir düşüşten önce Embi'yi frenler.</p>
           </div>
         </li>
         <li class="law">
-          <svg width="44" height="30" viewBox="0 0 44 30" aria-hidden="true">
-            <circle cx="22" cy="15" r="12" fill="none" stroke="#b388ff" stroke-width="1.4" stroke-opacity=".4"/>
-            <circle cx="22" cy="15" r="6.5" fill="#b388ff" fill-opacity=".85"/>
-          </svg>
+          <svg width="44" height="30" viewBox="0 0 44 30" aria-hidden="true"><path d="M5 20l6-9h22l6 9z" fill="#8a93ad" stroke="#c9d0e6" stroke-width="1"/></svg>
           <div>
-            <p class="law-t" style="color:var(--exit)"><span lang="en">Violet bends your path</span><span lang="tr">Mor yolunu büker</span></p>
-            <p class="law-d" lang="en">Portals pull you in. Gravity wells curve the arc you thought you had.</p>
-            <p class="law-d" lang="tr">Portallar seni içine çeker. Çekim kuyuları, elinde sandığın arkı büker.</p>
+            <p class="law-t" style="color:var(--muted)"><span lang="en">Stone slab</span><span lang="tr">Taş levha</span></p>
+            <p class="law-d" lang="en">No bounce at all. Embi slows and settles.</p>
+            <p class="law-d" lang="tr">Hiç sektirmez. Embi yavaşlar ve durur.</p>
           </div>
         </li>
       </ul>
     </section>
-
     <section>
       <p class="label" lang="en">What is in it</p>
       <p class="label" lang="tr">İçinde ne var</p>
       <div lang="en">
-        <h2>Built to be replayed, not padded.</h2>
+        <h2>Worlds that change the rules.</h2>
         <div class="rows">
           <div class="row a">
-            <h3>90 hand-tuned levels</h3>
-            <p>Nine regions, each with its own palette and its own idea. Difficulty is measured, not guessed — every level is simulated thousands of times to keep the curve honest.</p>
+            <h3>Planks, crates, stones, frost</h3>
+            <p>The first world teaches the freeze, one material at a time: a frozen crate becomes a step, stones bounce and push, and the frost region throws everything at you at once.</p>
           </div>
           <div class="row b">
-            <h3>A shop that sells time, not skill</h3>
-            <p>Coins buy cosmetics and a small set of helps that reduce how often you repeat a level. Nothing plays the level for you.</p>
+            <h3>Ember Peaks: every freeze costs heat</h3>
+            <p>A new world with a new rule. Freeze as many pieces as you like, but each one drains Embi's heat. Sparks give it back, dry wood burns away under Embi, and chained pieces freeze together.</p>
           </div>
           <div class="row c">
-            <h3>Deterministic physics</h3>
-            <p>Fixed timestep, seeded randomness, zero frame-rate dependence. The same input always produces the same run — on any device.</p>
+            <h3>The daily puzzle</h3>
+            <p>One scene, the same for everyone, no helps. Clear it day after day to keep your flame streak burning.</p>
+          </div>
+          <div class="row a">
+            <h3>Helps, never answers</h3>
+            <p>THAW frees the next right piece, LINE shows where Embi can reach. Coins also buy looks for Embi and the hearth. Nothing plays the level for you.</p>
           </div>
         </div>
       </div>
       <div lang="tr">
-        <h2>Şişirilmiş değil, tekrar oynanmak için kurulmuş.</h2>
+        <h2>Kuralı değiştiren dünyalar.</h2>
         <div class="rows">
           <div class="row a">
-            <h3>90 elle ayarlanmış level</h3>
-            <p>Dokuz bölge, her birinin kendi paleti ve kendi fikri. Zorluk tahmin edilmiyor, ölçülüyor — her level binlerce kez simüle edilerek eğrinin dürüst kalması sağlanıyor.</p>
+            <h3>Kalas, kasa, taş, ayaz</h3>
+            <p>İlk dünya dondurmayı malzeme malzeme öğretir: donmuş kasa bir basamak olur, taşlar seker ve iter, ayaz bölgesi ise hepsini birden önüne koyar.</p>
           </div>
           <div class="row b">
-            <h3>Beceri değil zaman satan bir mağaza</h3>
-            <p>COIN'ler kozmetikleri ve bir level'ı kaç kez tekrarladığını azaltan küçük bir yardım setini alır. Hiçbiri level'ı senin yerine oynamaz.</p>
+            <h3>Kor Dağları: her dondurma ısı yer</h3>
+            <p>Yeni kuralı olan yeni bir dünya. İstediğin kadar parça dondur, ama her biri Embi'nin ısısından gider. Kıvılcımlar ısıyı geri verir, kuru odun Embi'nin altında yanıp düşer, zincirli parçalar birlikte donar.</p>
           </div>
           <div class="row c">
-            <h3>Deterministik fizik</h3>
-            <p>Sabit zaman adımı, tohumlanmış rastgelelik, sıfır kare hızı bağımlılığı. Aynı girdi her zaman aynı turu üretir — hangi cihazda olursa olsun.</p>
+            <h3>Günlük bulmaca</h3>
+            <p>Herkes için aynı tek sahne, yardım yok. Her gün bitir, alev serin sönmesin.</p>
+          </div>
+          <div class="row a">
+            <h3>Yardım eder, cevap vermez</h3>
+            <p>ÇÖZ sıradaki doğru parçayı açar, ÇİZGİ Embi'nin nereye ulaşabileceğini gösterir. Coin'le Embi'ye ve ocağa görünüm de alınır. Hiçbiri seviyeyi senin yerine oynamaz.</p>
           </div>
         </div>
       </div>
     </section>
-
     <section id="status">
       <p class="label" lang="en">Status</p>
       <p class="label" lang="tr">Durum</p>
       <div lang="en">
-        <h2>In final testing.</h2>
-        <p>PENDRA is feature-complete and going through device testing before submission. This page will link to the App Store listing as soon as it is live.</p>
+        <h2>In development.</h2>
+        <p>PENDRA has been rebuilt around the freeze puzzle you see on this page. It is being tested on devices now, and this page will link to the App Store listing as soon as it is live.</p>
       </div>
       <div lang="tr">
-        <h2>Son testlerde.</h2>
-        <p>PENDRA özellik olarak tamamlandı ve gönderim öncesi cihaz testlerinden geçiyor. Yayına girer girmez bu sayfa App Store bağlantısını gösterecek.</p>
+        <h2>Geliştiriliyor.</h2>
+        <p>PENDRA bu sayfada gördüğün dondurma bulmacası üzerine yeniden kuruldu. Şu an cihazlarda test ediliyor; yayına girer girmez bu sayfa App Store bağlantısını gösterecek.</p>
       </div>
       <dl class="meta">
         <div><dt><span lang="en">Platform</span><span lang="tr">Platform</span></dt><dd>iOS · iPhone</dd></div>
@@ -430,7 +363,6 @@
         <div><dt><span lang="en">Built with</span><span lang="tr">Geliştirme</span></dt><dd>React Native · Skia</dd></div>
       </dl>
     </section>
-
     <section>
       <p class="label" lang="en">Support</p>
       <p class="label" lang="tr">Destek</p>
@@ -447,13 +379,16 @@
         <a class="btn btn-ghost" href="mailto:osmankose85@gmail.com"><span>osmankose85@gmail.com</span></a>
       </div>
     </section>
-
   </div>
 </main>
 
 <footer>
+  <div class="wrap st-more">
+    <p class="st-k"><span lang="en">More games</span><span lang="tr">Diğer oyunlar</span></p>
+    <div class="st-icons"><a href="/noslow/"><img src="/icons/noslow.png" alt="" width="58" height="58"><span>NOSLOW</span></a><a href="https://apps.apple.com/app/id6763640635"><img src="/icons/cosmos-jumper.png" alt="" width="58" height="58"><span>Cosmos Jumper</span></a><a href="/lissaloop/"><img src="/icons/lissaloop.png" alt="" width="58" height="58"><span>Lissaloop</span></a><a href="/keep-shooting/"><img src="/icons/keep-shooting.png" alt="" width="58" height="58"><span>Keep Shooting</span></a></div>
+  </div>
   <div class="wrap foot">
-    <span>© 2026 Osman Kose</span>
+    <span>© 2026</span>
     <span>
       <a href="support.html"><span lang="en">Support</span><span lang="tr">Destek</span></a> ·
       <a href="privacy.html"><span lang="en">Privacy</span><span lang="tr">Gizlilik</span></a> ·

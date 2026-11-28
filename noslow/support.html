@@ -69,12 +69,15 @@
     font-family:var(--mono);font-size:.74rem;color:var(--muted)}
   .foot a{color:var(--muted)}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&display=swap">
+<link rel="stylesheet" href="/studio.css">
+<style>:root{--st-accent:#FFC83D}</style>
 </head>
 <body>
 
 <header class="masthead">
   <div class="wrap mast-row">
-    <a class="back" href="./">← NOSLOW</a>
+    <nav class="st-crumb" aria-label="Breadcrumb"><a class="st-mark" href="/">Indie <i>Games</i></a><span class="st-sep" aria-hidden="true">/</span><a class="st-game" href="./"><img src="/icons/noslow.png" alt="" width="22" height="22"><span>NOSLOW</span></a></nav>
     <button class="lang" id="langBtn" type="button" aria-label="Change language">EN</button>
   </div>
 </header>
@@ -115,7 +118,7 @@
   <p>Coins come from new stars, PERFECT passes, the daily level and streak, chapter mastery and new records. When a jump is heading off the screen or into danger, the game slows down and <strong>THRUST</strong> appears: it costs coins and bends the ship to the nearest planet. Ships in the <strong>HANGAR</strong> are unlocked with coins and make thrust cheaper or free.</p>
 
   <h2>My progress disappeared</h2>
-  <p>Progress is stored on the device only — levels, stars, times, coins, ships and the daily streak. There is no cloud save. Deleting the app, or restoring a phone from a backup that predates your progress, will lose it. Scores you already submitted to Game Center survive, because Apple holds those. If this happens to you, contact me — I cannot restore a save, but I can tell you what the game stored and where.</p>
+  <p>Your levels, stars, times, coins, ships and daily streak are saved on the device and copied to your own iCloud account. Reinstall the game or move to a new iPhone signed in with the same Apple ID, open NOSLOW once with an internet connection, and your progress comes back. If it does not, check that iCloud is on for this iPhone under Settings → [your name] → iCloud. Scores you submitted to Game Center are kept by Apple either way. Still missing? Write to me with your iPhone model and I will help you track it down.</p>
 
   <h2>Turning off ads</h2>
   <p><strong>NOSLOW+</strong> removes the full-screen ads. Rewarded ads — continue, double coins, free coins in the store — stay available, because you decide whether to watch them. Nothing in the game is locked behind an advert.</p>
@@ -160,7 +163,7 @@
   <p>Coin yeni yıldızlardan, PERFECT geçişlerden, günlük seviye ve seriden, bölüm ustalığından ve yeni rekorlardan geliyor. Bir atlayış ekrandan dışarı ya da tehlikeye gidiyorsa oyun yavaşlıyor ve <strong>İTKİ</strong> çıkıyor: Coin harcıyor ve mekiği en yakın gezegene büküyor. <strong>HANGAR</strong>'daki mekikler Coin ile açılıyor ve itkiyi ucuzlatıyor ya da bedava yapıyor.</p>
 
   <h2>İlerlemem kayboldu</h2>
-  <p>İlerleme yalnızca cihazda saklanıyor — seviyeler, yıldızlar, süreler, Coin, mekikler ve günlük seri. Bulut yedeği yok. Uygulamayı silmek ya da ilerlemenden eski bir yedekten dönmek bunları götürür. Game Center'a gönderdiğin skorlar durmaya devam eder, çünkü onları Apple tutuyor. Başına gelirse bana yaz — kaydı geri getiremem ama neyi nerede sakladığını anlatabilirim.</p>
+  <p>Seviyelerin, yıldızların, sürelerin, Coin'lerin, mekiklerin ve günlük serin cihazda saklanıyor ve kendi iCloud hesabına kopyalanıyor. Oyunu yeniden kurduğunda ya da aynı Apple kimliğiyle yeni bir iPhone'a geçtiğinde NOSLOW'u internet bağlıyken bir kez aç, ilerlemen geri gelir. Gelmezse bu iPhone'da iCloud'un açık olduğuna bak: Ayarlar → [adın] → iCloud. Game Center'a gönderdiğin skorları her durumda Apple tutuyor. Hâlâ yoksa iPhone modelinle bana yaz, birlikte bulalım.</p>
 
   <h2>Reklamları kapatmak</h2>
   <p><strong>NOSLOW+</strong> tam sayfa reklamları kaldırır. Ödüllü reklamlar — devam, çift Coin, mağazada bedava Coin — durmaya devam eder, çünkü izleyip izlememeye sen karar veriyorsun. Hiçbir içerik reklam arkasına kilitlenmiş değil.</p>
@@ -173,8 +176,12 @@
 </main>
 
 <footer>
+  <div class="wrap st-more">
+    <p class="st-k"><span lang="en">More games</span><span lang="tr">Diğer oyunlar</span></p>
+    <div class="st-icons"><a href="https://apps.apple.com/app/id6763640635"><img src="/icons/cosmos-jumper.png" alt="" width="58" height="58"><span>Cosmos Jumper</span></a><a href="/pendra/"><img src="/icons/pendra.png" alt="" width="58" height="58"><span>PENDRA</span></a><a href="/lissaloop/"><img src="/icons/lissaloop.png" alt="" width="58" height="58"><span>Lissaloop</span></a><a href="/keep-shooting/"><img src="/icons/keep-shooting.png" alt="" width="58" height="58"><span>Keep Shooting</span></a></div>
+  </div>
   <div class="wrap foot">
-    <span>© 2026 Osman Kose</span>
+    <span>© 2026</span>
     <span><a href="./">NOSLOW</a> · <a href="privacy.html">Privacy</a> · <a href="/"><span lang="en">All games</span><span lang="tr">Tüm oyunlar</span></a></span>
   </div>
 </footer>

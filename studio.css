@@ -1,0 +1,42 @@
+/* Studio signature shared by every game page.
+   Structure is common (studio mark, game crumb, hero icon glow, "more games" strip);
+   colours come from each page's own palette (--ink, --muted, --edge) plus --st-accent,
+   so every game keeps its identity and the studio reads the same everywhere. */
+
+.st-crumb{display:flex;align-items:center;gap:10px;min-width:0}
+.st-mark{font-family:"Unbounded",system-ui,sans-serif;font-weight:700;font-size:.72rem;letter-spacing:.2em;
+  text-transform:uppercase;text-decoration:none;color:var(--ink);white-space:nowrap}
+.st-mark i{font-style:normal;color:var(--st-accent)}
+.st-sep{color:var(--muted);opacity:.55;font-size:.8rem}
+.st-game{display:inline-flex;align-items:center;gap:8px;min-width:0;text-decoration:none;color:var(--muted);
+  font-size:.82rem;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+.st-game img{width:22px;height:22px;border-radius:6px;flex:none;box-shadow:0 0 0 1px rgba(127,127,127,.25)}
+.st-game span{overflow:hidden;text-overflow:ellipsis}
+.st-mark:hover,.st-game:hover{color:var(--ink)}
+
+.st-hero-icon{display:block;width:96px;height:96px;border-radius:22px;margin-bottom:24px;
+  box-shadow:0 0 0 1px rgba(255,255,255,.12),0 16px 44px -10px var(--st-accent),0 0 42px -6px var(--st-accent)}
+.st-glow{box-shadow:0 0 0 1px rgba(255,255,255,.12),0 16px 44px -10px var(--st-accent),0 0 42px -6px var(--st-accent) !important}
+
+.st-more{padding-top:36px;padding-bottom:8px}
+.st-k{font-family:"Unbounded",system-ui,sans-serif;font-weight:500;font-size:.66rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.st-icons{display:flex;flex-wrap:wrap;gap:16px 20px}
+.st-icons a{display:flex;flex-direction:column;align-items:center;gap:8px;width:76px;text-decoration:none;
+  color:var(--muted);font-size:.72rem;line-height:1.25;text-align:center}
+.st-icons img{width:58px;height:58px;border-radius:15px;
+  box-shadow:0 0 0 1px rgba(127,127,127,.25),0 10px 26px -12px rgba(0,0,0,.55);transition:transform .2s}
+.st-icons a:hover{color:var(--ink)}
+.st-icons a:hover img{transform:translateY(-3px)}
+@media (prefers-reduced-motion:reduce){.st-icons img{transition:none}}
+@media (max-width:420px){.st-icons{gap:14px 10px}.st-icons a{width:64px}.st-icons img{width:52px;height:52px}}
+
+/* real screenshots: three phones side by side, a swipeable strip on small screens */
+.st-shots{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:34px 0 10px}
+.st-shots img{display:block;width:100%;height:auto;aspect-ratio:540/1170;object-fit:cover;border-radius:20px;
+  box-shadow:0 0 0 1px rgba(127,127,127,.22),0 24px 48px -20px rgba(0,0,0,.65),0 0 46px -22px var(--st-accent)}
+@media (max-width:600px){
+  .st-shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-left:-16px;margin-right:-16px;padding:0 16px 10px;scrollbar-width:none}
+  .st-shots::-webkit-scrollbar{display:none}
+  .st-shots img{flex:0 0 62%;width:62%;min-width:0;scroll-snap-align:center;border-radius:16px}
+}

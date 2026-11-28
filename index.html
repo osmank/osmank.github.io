@@ -3,290 +3,364 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Osman Kose — Mobile Games</title>
-<meta name="description" content="Independent mobile game developer. Cosmos Jumper is on the App Store; PENDRA is in final testing. Contact: osmankose85@gmail.com">
+<title>Indie Games — NOSLOW, Cosmos Jumper and more</title>
+<meta name="description" content="Independent mobile game developer from Turkey. NOSLOW and Cosmos Jumper are on the App Store; PENDRA, Lissaloop and Keep Shooting are on the way. Contact: osmankose85@gmail.com">
+<meta name="theme-color" content="#06040E">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Indie Games — NOSLOW, Cosmos Jumper and more">
+<meta property="og:description" content="Small games with one good mechanic. NOSLOW and Cosmos Jumper are on the App Store.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://osmank.github.io/">
+<meta property="og:image" content="https://osmank.github.io/icons/noslow.png">
+<link rel="icon" href="/icons/noslow.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --void:#0A0713;
-    --surface:#171029;
-    --edge:#2A1F45;
-    --ink:#EDE7F5;
-    --muted:#8B82A3;
-    --amber:#F2A65A;
-    --violet:#7B6CF6;
-    --display:"Space Grotesk",system-ui,sans-serif;
-    --body:"IBM Plex Sans",system-ui,sans-serif;
-    --mono:"IBM Plex Mono",ui-monospace,monospace;
+    --void:#06040E;
+    --deep:#0C0820;
+    --surface:rgba(22,16,44,.62);
+    --edge:rgba(160,140,255,.16);
+    --ink:#F2EEFB;
+    --muted:#9C94B8;
+    --gold:#FFC83D;
+    --violet:#8B7BFF;
+    --cyan:#5CE1FF;
+    --display:"Unbounded",system-ui,sans-serif;
+    --body:"Space Grotesk",system-ui,sans-serif;
   }
-
   *{box-sizing:border-box;margin:0;padding:0}
-
+  html{scroll-behavior:smooth;overflow-x:clip}
   body{
     background:var(--void);
     color:var(--ink);
     font-family:var(--body);
     line-height:1.6;
     -webkit-font-smoothing:antialiased;
-    min-height:100vh;
-    display:flex;
-    flex-direction:column;
+    overflow-x:clip;
+  }
+  a{color:inherit}
+  a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:6px}
+  img{display:block;max-width:100%}
+
+  /* ---------- sky ---------- */
+  #sky{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+  .nebula{position:fixed;inset:0;z-index:-3;pointer-events:none;
+    background:
+      radial-gradient(60vmax 45vmax at 85% 8%, rgba(139,123,255,.22), transparent 60%),
+      radial-gradient(50vmax 40vmax at 5% 45%, rgba(92,225,255,.10), transparent 60%),
+      radial-gradient(55vmax 40vmax at 70% 95%, rgba(255,92,160,.10), transparent 60%),
+      linear-gradient(180deg, var(--deep), var(--void) 70%);
   }
 
-  a{color:var(--amber)}
-  a:focus-visible,
-  .btn:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:2px}
+  .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 24px}
+  @media (max-width:520px){.wrap{padding:0 16px}}
 
-  .wrap{width:100%;max-width:640px;margin:0 auto;padding:0 24px}
+  /* ---------- header ---------- */
+  header{padding:28px 0 0}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .mark{font-family:var(--display);font-weight:700;font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+  .mark i{font-style:normal;color:var(--gold)}
+  nav{display:flex;gap:22px;font-size:.9rem;color:var(--muted)}
+  nav a{text-decoration:none;transition:color .2s;white-space:nowrap}
+  nav a:hover{color:var(--ink)}
 
-  /* ---- masthead ---- */
-  .masthead{padding:40px 0 0}
-  .name{
-    font-family:var(--mono);
-    font-size:.75rem;
-    letter-spacing:.18em;
-    text-transform:uppercase;
-    color:var(--muted);
-  }
+  /* ---------- hero ---------- */
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;padding-top:56px;padding-bottom:72px;min-height:min(86vh,760px)}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);margin-bottom:22px}
+  .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);flex:none}
+  h1{font-family:var(--display);font-weight:800;font-size:clamp(2.3rem,6.4vw,4.6rem);line-height:1.02;letter-spacing:-.035em}
+  h1 .glow{background:linear-gradient(100deg,var(--gold),#FF8A5C 45%,#FF5CA8);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 28px rgba(255,170,80,.35))}
+  .lede{margin-top:24px;max-width:44ch;color:var(--muted);font-size:1.08rem}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;font-weight:600;font-size:.95rem;text-decoration:none;transition:transform .2s, box-shadow .2s, background .2s}
+  .btn.primary{background:var(--gold);color:#1A1203;box-shadow:0 0 0 1px rgba(255,200,61,.4),0 10px 40px -10px rgba(255,200,61,.6)}
+  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(255,200,61,.6),0 16px 50px -10px rgba(255,200,61,.8)}
+  .btn.ghost{border:1px solid var(--edge);background:rgba(255,255,255,.03);color:var(--ink)}
+  .btn.ghost:hover{background:rgba(255,255,255,.07);transform:translateY(-2px)}
 
-  /* ---- hero: the jump arc is the signature ---- */
-  .hero{position:relative;padding:64px 0 72px;overflow:hidden}
-  .arc{
-    position:absolute;
-    left:-10%;
-    top:18px;
-    width:120%;
-    height:210px;
-    pointer-events:none;
-    opacity:.55;
-  }
-  .arc path{
-    fill:none;
-    stroke:var(--violet);
-    stroke-width:1.5;
-    stroke-dasharray:2 9;
-    stroke-linecap:round;
-  }
-  .arc circle{fill:var(--amber)}
-  @media (prefers-reduced-motion:no-preference){
-    .arc circle{
-      animation:travel 7s cubic-bezier(.4,0,.6,1) infinite;
-      offset-path:path("M -20 200 C 120 -30, 340 -30, 480 200");
-      offset-rotate:0deg;
-    }
-    @keyframes travel{
-      0%{offset-distance:0%;opacity:0}
-      12%{opacity:1}
-      88%{opacity:1}
-      100%{offset-distance:100%;opacity:0}
-    }
-  }
+  /* orbit: the five icons circle a glowing core */
+  .orbit{position:relative;width:min(460px,100%);aspect-ratio:1;justify-self:center}
+  .ring{position:absolute;border-radius:50%;border:1px dashed rgba(160,140,255,.28)}
+  .ring.r1{inset:11%}
+  .ring.r2{inset:30%;border-style:solid;border-color:rgba(92,225,255,.14)}
+  .core{position:absolute;inset:41%;border-radius:50%;
+    background:radial-gradient(circle at 38% 35%,#FFF6D6,var(--gold) 35%,#FF7A3C 70%,rgba(255,90,60,0) 72%);
+    box-shadow:0 0 60px 10px rgba(255,170,60,.45),0 0 140px 40px rgba(139,123,255,.25)}
+  .sat{position:absolute;inset:11%;animation:spin 48s linear infinite;pointer-events:none}
+  .sat a{position:absolute;top:0;left:50%;width:25%;aspect-ratio:1;margin:-12.5% 0 0 -12.5%;animation:unspin 48s linear infinite;border-radius:24%;pointer-events:auto;
+    box-shadow:0 0 0 1px rgba(255,255,255,.12),0 12px 40px -6px var(--accent),0 0 30px -4px var(--accent);transition:scale .25s}
+  .sat a:hover{scale:1.12}
+  .sat img{width:100%;height:100%;border-radius:24%;object-fit:cover}
+  .s1,.s1 a{animation-delay:0s}
+  .s2,.s2 a{animation-delay:-9.6s}
+  .s3,.s3 a{animation-delay:-19.2s}
+  .s4,.s4 a{animation-delay:-28.8s}
+  .s5,.s5 a{animation-delay:-38.4s}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes unspin{to{transform:rotate(-360deg)}}
+  @media (prefers-reduced-motion:reduce){.sat,.sat a,.chip.live::before{animation-play-state:paused}}
 
-  .hero-inner{position:relative}
-  .eyebrow{
-    font-family:var(--mono);
-    font-size:.7rem;
-    letter-spacing:.16em;
-    text-transform:uppercase;
-    color:var(--violet);
-    margin-bottom:14px;
-  }
-  h1{
-    font-family:var(--display);
-    font-weight:700;
-    font-size:clamp(2.4rem,10vw,3.6rem);
-    line-height:1.02;
-    letter-spacing:-.03em;
-  }
-  h1 em{font-style:normal;color:var(--amber)}
-  .lede{
-    margin-top:18px;
-    max-width:46ch;
-    color:var(--muted);
-    font-size:1.02rem;
-  }
+  /* ---------- sections ---------- */
+  section{padding:40px 0 56px;scroll-margin-top:20px}
+  .kicker{font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  h2{font-family:var(--display);font-weight:700;font-size:clamp(1.6rem,3.6vw,2.4rem);letter-spacing:-.025em;margin-bottom:30px}
 
-  /* ---- app card ---- */
-  .card{
-    background:var(--surface);
-    border:1px solid var(--edge);
-    border-radius:14px;
-    padding:26px;
-    margin-bottom:20px;
-  }
-  .card h2{
-    font-family:var(--display);
-    font-weight:600;
-    font-size:1.35rem;
-    letter-spacing:-.01em;
-  }
-  .card p{color:var(--muted);margin-top:8px;font-size:.95rem}
+  .game{--accent:var(--gold);position:relative;border-radius:28px;padding:1px;scroll-margin-top:24px;
+    background:linear-gradient(140deg,color-mix(in srgb,var(--accent) 55%,transparent),rgba(255,255,255,.06) 40%,rgba(255,255,255,.03));
+    transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  .game:hover{transform:translateY(-4px)}
+  .game-in{position:relative;height:100%;border-radius:27px;padding:30px;overflow:hidden;
+    background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 60%),var(--surface);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .icon{width:104px;height:104px;border-radius:24px;flex:none;
+    box-shadow:0 0 0 1px rgba(255,255,255,.1),0 18px 50px -12px var(--accent),0 0 46px -8px var(--accent)}
+  .head{display:flex;align-items:center;gap:22px}
+  .name{font-family:var(--display);font-weight:700;font-size:1.6rem;letter-spacing:-.02em;line-height:1.1}
+  .tag{margin-top:6px;color:var(--accent);font-weight:600;font-size:.95rem}
+  .chip{display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:4px 11px;border-radius:999px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--edge);color:var(--muted)}
+  .chip.live{color:#7CFFB2;border-color:rgba(124,255,178,.35);background:rgba(124,255,178,.06)}
+  .chip.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#7CFFB2;box-shadow:0 0 10px #7CFFB2;animation:pulse 2s ease-in-out infinite}
+  @keyframes pulse{50%{opacity:.35}}
+  .desc{margin-top:20px;color:var(--muted);font-size:1rem;max-width:56ch}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .btn.store{background:#fff;color:#0A0713}
+  .btn.store:hover{transform:translateY(-2px);box-shadow:0 12px 36px -10px var(--accent)}
+  .btn.store svg{width:16px;height:16px}
 
-  .meta{
-    font-family:var(--mono);
-    font-size:.75rem;
-    color:var(--muted);
-    margin-top:18px;
-    padding-top:16px;
-    border-top:1px solid var(--edge);
-    display:grid;
-    gap:6px;
-  }
-  .meta span{color:var(--ink)}
+  .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+  .shots img{width:100%;height:auto;aspect-ratio:540/1170;object-fit:cover;border-radius:14px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 16px 34px -16px rgba(0,0,0,.7),0 0 34px -18px var(--accent)}
+  .live-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .live-grid .game-in{padding:34px}
+  .live-grid .icon{width:120px;height:120px;border-radius:28px}
+  .soon-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .soon-grid .head{flex-direction:column;align-items:flex-start;gap:18px}
+  .soon-grid .icon{width:84px;height:84px;border-radius:20px}
+  .soon-grid .name{font-size:1.3rem}
+  .soon-grid .desc{font-size:.93rem;margin-top:14px}
 
-  .btn{
-    display:inline-block;
-    margin-top:20px;
-    padding:11px 22px;
-    background:var(--amber);
-    color:var(--void);
-    font-family:var(--display);
-    font-weight:600;
-    font-size:.92rem;
-    text-decoration:none;
-    border-radius:8px;
-  }
-  .btn:hover{background:#F7B876}
+  /* ---------- contact ---------- */
+  .contact{position:relative;border-radius:28px;padding:48px 34px;text-align:center;overflow:hidden;border:1px solid var(--edge);
+    background:radial-gradient(70% 120% at 50% 0%,rgba(139,123,255,.22),transparent 70%),var(--surface)}
+  .contact h2{margin-bottom:14px}
+  .contact p{color:var(--muted);max-width:52ch;margin:0 auto}
+  .mail{display:inline-block;margin-top:26px;font-family:var(--display);font-weight:700;font-size:clamp(1rem,3.4vw,1.6rem);letter-spacing:-.01em;text-decoration:none;word-break:break-all;
+    background:linear-gradient(100deg,var(--cyan),var(--violet) 60%,#FF5CA8);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .mail:hover{filter:drop-shadow(0 0 18px rgba(139,123,255,.6))}
 
-  /* ---- contact ---- */
-  section{padding-bottom:20px}
-  .label{
-    font-family:var(--mono);
-    font-size:.7rem;
-    letter-spacing:.16em;
-    text-transform:uppercase;
-    color:var(--muted);
-    margin-bottom:12px;
-  }
-  .mail{
-    font-family:var(--display);
-    font-size:clamp(1.05rem,4.6vw,1.5rem);
-    font-weight:600;
-    color:var(--ink);
-    text-decoration:none;
-    border-bottom:2px solid var(--amber);
-    padding-bottom:2px;
-    word-break:break-all;
-  }
-  .mail:hover{color:var(--amber)}
-  .contact-note{margin-top:14px;color:var(--muted);font-size:.9rem;max-width:46ch}
+  footer{padding:40px 0 48px;color:var(--muted);font-size:.8rem}
+  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;border-top:1px solid var(--edge);padding-top:24px}
+  .foot a{text-decoration:none;border-bottom:1px solid var(--edge)}
+  .foot a:hover{color:var(--ink)}
+  .links{display:flex;flex-wrap:wrap;gap:6px 16px}
 
-  footer{
-    margin-top:auto;
-    padding:32px 0 40px;
-    border-top:1px solid var(--edge);
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;padding-top:36px;padding-bottom:40px;min-height:0}
+    .orbit{width:min(360px,88vw);order:-1}
+    .live-grid{grid-template-columns:1fr}
+    .soon-grid{grid-template-columns:1fr 1fr}
   }
-  .foot-row{
-    display:flex;
-    flex-wrap:wrap;
-    gap:8px 20px;
-    justify-content:space-between;
-    align-items:baseline;
-    font-family:var(--mono);
-    font-size:.72rem;
-    color:var(--muted);
+  @media (max-width:600px){
+    nav{gap:14px;font-size:.82rem}
+    nav .opt{display:none}
+    .soon-grid{grid-template-columns:1fr}
+    .soon-grid .head{flex-direction:row;align-items:center}
+    .game-in,.live-grid .game-in{padding:24px}
+    .live-grid .icon{width:92px;height:92px;border-radius:22px}
+    .icon{width:84px;height:84px}
+    .head{gap:18px}
+    .name{font-size:1.35rem}
+    .contact{padding:36px 20px}
   }
-  .foot-row a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--edge)}
-  .foot-row a:hover{color:var(--amber)}
 </style>
 </head>
 <body>
+<div class="nebula" aria-hidden="true"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
 
-<header class="masthead">
-  <div class="wrap"><p class="name">Osman Kose · Independent Developer</p></div>
+<header>
+  <div class="wrap bar">
+    <a class="mark" href="/">Indie <i>Games</i></a>
+    <nav aria-label="Main">
+      <a href="#games">Games</a>
+      <a class="opt" href="#soon">Coming soon</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
 </header>
 
 <main>
-  <div class="hero">
-    <svg class="arc" viewBox="0 0 480 210" aria-hidden="true" preserveAspectRatio="none">
-      <path d="M -20 200 C 120 -30, 340 -30, 480 200"/>
-      <circle r="3.5" cx="0" cy="0"/>
-    </svg>
-    <div class="wrap hero-inner">
-      <p class="eyebrow">Mobile games from Turkey</p>
-      <h1>Small games<br>with <em>one good</em><br>mechanic.</h1>
-      <p class="lede">I build and publish arcade games for iOS as a solo developer. Everything here is made with React Native and Skia.</p>
+  <div class="wrap hero">
+    <div>
+      <p class="eyebrow">Independent game developer · Turkey</p>
+      <h1>Small games.<br><span class="glow">Big feel.</span></h1>
+      <p class="lede">I design, build and publish arcade games for iPhone on my own. Each one is built around a single mechanic that feels good in your thumb, then polished until it shines.</p>
+      <div class="cta">
+        <a class="btn primary" href="#games">Play the games</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+
+    <div class="orbit" role="group" aria-label="Games">
+      <div class="ring r1"></div>
+      <div class="ring r2"></div>
+      <div class="core"></div>
+      <div class="sat s1"><a href="#noslow" style="--accent:#FFC83D"><img src="/icons/noslow.png" alt="NOSLOW" width="384" height="384"></a></div>
+      <div class="sat s2"><a href="#cosmos-jumper" style="--accent:#FFD21F"><img src="/icons/cosmos-jumper.png" alt="Cosmos Jumper" width="384" height="384"></a></div>
+      <div class="sat s3"><a href="#pendra" style="--accent:#6FE3FF"><img src="/icons/pendra.png" alt="PENDRA" width="384" height="384"></a></div>
+      <div class="sat s4"><a href="#lissaloop" style="--accent:#FF5C8A"><img src="/icons/lissaloop.png" alt="Lissaloop" width="384" height="384"></a></div>
+      <div class="sat s5"><a href="#keep-shooting" style="--accent:#E8DCC4"><img src="/icons/keep-shooting.png" alt="Keep Shooting" width="384" height="384"></a></div>
     </div>
   </div>
 
-  <div class="wrap">
-    <section>
-      <p class="label">Published</p>
-      <article class="card">
-        <h2>Cosmos Jumper</h2>
-        <p>An arcade jumper set across five zones. Time your leaps, collect characters, climb the leaderboard.</p>
-        <div class="meta">
-          <div>Platform <span>iOS — App Store</span></div>
-          <div>Bundle ID <span>com.osmnks.jumpermobile</span></div>
-          <div>Status <span>Live</span></div>
-        </div>
-        <a class="btn" href="https://apps.apple.com/app/id6763640635">View on the App Store</a>
-      </article>
-    </section>
+  <section id="games">
+    <div class="wrap">
+      <p class="kicker">Out now</p>
+      <h2>On the App Store</h2>
+      <div class="live-grid">
 
-    <section>
-      <p class="label">In development</p>
-      <article class="card">
-        <h2>NOSLOW</h2>
-        <p>A one-touch orbit game. Your ship circles a planet; one tap breaks it free in a straight line through the golden ring, and the next planet catches it. 60 levels, 6 chapters and a new daily level every day.</p>
-        <div class="meta">
-          <div>Platform <span>iOS — iPhone</span></div>
-          <div>Bundle ID <span>com.osmnks.noslow</span></div>
-          <div>Status <span>On the App Store</span></div>
-        </div>
-        <a class="btn" href="/noslow/">Learn more</a>
-      </article>
+        <article class="game" id="noslow" style="--accent:#FFC83D">
+          <div class="game-in">
+            <div class="head">
+              <img class="icon" src="/icons/noslow.png" alt="" width="384" height="384">
+              <div>
+                <h3 class="name">NOSLOW</h3>
+                <p class="tag">Tap. Break free. Get caught.</p>
+                <span class="chip live">Live</span>
+              </div>
+            </div>
+            <p class="desc">A one-touch orbit game. Your ship circles a planet; one tap breaks it free in a straight line through the golden ring, and the next planet catches it. A new chapter with every update and a daily level everyone plays.</p>
+            <div class="shots"><img src="/shots/noslow/1.jpg" alt="NOSLOW screenshot" width="540" height="1170" loading="lazy"><img src="/shots/noslow/2.jpg" alt="NOSLOW screenshot" width="540" height="1170" loading="lazy"><img src="/shots/noslow/3.jpg" alt="NOSLOW screenshot" width="540" height="1170" loading="lazy"></div>
+            <div class="actions">
+              <a class="btn store" href="https://apps.apple.com/app/id6788125636"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>App Store</a>
+              <a class="btn ghost" href="/noslow/">Learn more</a>
+            </div>
+          </div>
+        </article>
 
-      <article class="card">
-        <h2>PENDRA</h2>
-        <p>A swing-physics arcade game. Throw a rope, build momentum, let go at the right moment. 90 hand-tuned levels across nine regions.</p>
-        <div class="meta">
-          <div>Platform <span>iOS — iPhone</span></div>
-          <div>Bundle ID <span>com.osmnks.pendra</span></div>
-          <div>Status <span>In final testing</span></div>
-        </div>
-        <a class="btn" href="/pendra/">Learn more</a>
-      </article>
+        <article class="game" id="cosmos-jumper" style="--accent:#FFD21F">
+          <div class="game-in">
+            <div class="head">
+              <img class="icon" src="/icons/cosmos-jumper.png" alt="" width="384" height="384">
+              <div>
+                <h3 class="name">Cosmos Jumper</h3>
+                <p class="tag">Leap through the stars.</p>
+                <span class="chip live">Live</span>
+              </div>
+            </div>
+            <p class="desc">An arcade jumper set across five cosmic zones. Time your leaps, collect characters and climb the leaderboard.</p>
+            <div class="shots"><img src="/shots/cosmos-jumper/1.jpg" alt="Cosmos Jumper screenshot" width="540" height="1170" loading="lazy"><img src="/shots/cosmos-jumper/2.jpg" alt="Cosmos Jumper screenshot" width="540" height="1170" loading="lazy"><img src="/shots/cosmos-jumper/3.jpg" alt="Cosmos Jumper screenshot" width="540" height="1170" loading="lazy"></div>
+            <div class="actions">
+              <a class="btn store" href="https://apps.apple.com/app/id6763640635"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>App Store</a>
+            </div>
+          </div>
+        </article>
 
-      <article class="card">
-        <h2>Lissaloop</h2>
-        <p>A loop-defense idle arcade game. Your shape runs a Lissajous loop around a glowing core, and the loop is the core's only guard. Evolve new forms, rewire denser loops, Ascend for prisms.</p>
-        <div class="meta">
-          <div>Platform <span>iOS — iPhone</span></div>
-          <div>Bundle ID <span>com.osmnks.lissaloop</span></div>
-          <div>Status <span>Preparing for submission</span></div>
-        </div>
-        <a class="btn" href="/lissaloop/">Learn more</a>
-      </article>
+      </div>
+    </div>
+  </section>
 
-      <article class="card">
-        <h2>Keep Shooting</h2>
-        <p>A stick-figure basketball game drawn in ink on paper. Pull back, let go, swish. Story levels told as comics, a daily challenge, online 1-on-1 and the CPU.</p>
-        <div class="meta">
-          <div>Platform <span>iOS — iPhone</span></div>
-          <div>Bundle ID <span>com.osmnks.keepshooting</span></div>
-          <div>Status <span>Preparing for submission</span></div>
-        </div>
-        <a class="btn" href="/keep-shooting/">Learn more</a>
-      </article>
-    </section>
+  <section id="soon">
+    <div class="wrap">
+      <p class="kicker">On the way</p>
+      <h2>Coming soon</h2>
+      <div class="soon-grid">
 
-    <section>
-      <p class="label">Contact</p>
-      <a class="mail" href="mailto:osmankose85@gmail.com">osmankose85@gmail.com</a>
-      <p class="contact-note">This is the developer contact address for every app listed on this site, including business, partnership, and advertising enquiries.</p>
-    </section>
-  </div>
+        <article class="game" id="pendra" style="--accent:#6FE3FF">
+          <div class="game-in">
+            <div class="head">
+              <img class="icon" src="/icons/pendra.png" alt="" width="384" height="384">
+              <div>
+                <h3 class="name">PENDRA</h3>
+                <span class="chip">In development</span>
+              </div>
+            </div>
+            <p class="desc">A one-touch physics puzzle. Freeze up to three pieces, tap Embi, and let everything else fall. The little ember rolls on what you froze, home to the fire.</p>
+            <div class="shots"><img src="/shots/pendra/1.jpg" alt="PENDRA screenshot" width="540" height="1168" loading="lazy"><img src="/shots/pendra/2.jpg" alt="PENDRA screenshot" width="540" height="1168" loading="lazy"><img src="/shots/pendra/3.jpg" alt="PENDRA screenshot" width="540" height="1168" loading="lazy"></div>
+            <div class="actions"><a class="btn ghost" href="/pendra/">Learn more</a></div>
+          </div>
+        </article>
+
+        <article class="game" id="lissaloop" style="--accent:#FF5C8A">
+          <div class="game-in">
+            <div class="head">
+              <img class="icon" src="/icons/lissaloop.png" alt="" width="384" height="384">
+              <div>
+                <h3 class="name">Lissaloop</h3>
+                <span class="chip">Preparing for launch</span>
+              </div>
+            </div>
+            <p class="desc">A loop-defense idle arcade game. Your shape runs a Lissajous loop around a glowing core, and the loop is its only guard. Evolve, rewire, Ascend.</p>
+            <div class="actions"><a class="btn ghost" href="/lissaloop/">Learn more</a></div>
+          </div>
+        </article>
+
+        <article class="game" id="keep-shooting" style="--accent:#E8DCC4">
+          <div class="game-in">
+            <div class="head">
+              <img class="icon" src="/icons/keep-shooting.png" alt="" width="384" height="384">
+              <div>
+                <h3 class="name">Keep Shooting</h3>
+                <span class="chip">Preparing for launch</span>
+              </div>
+            </div>
+            <p class="desc">Stick-figure basketball drawn in ink on paper. Pull back, let go, swish. Comic-book story levels, a daily challenge and online 1-on-1.</p>
+            <div class="shots"><img src="/shots/keep-shooting/1.jpg" alt="Keep Shooting screenshot" width="540" height="1170" loading="lazy"><img src="/shots/keep-shooting/2.jpg" alt="Keep Shooting screenshot" width="540" height="1170" loading="lazy"><img src="/shots/keep-shooting/3.jpg" alt="Keep Shooting screenshot" width="540" height="1170" loading="lazy"></div>
+            <div class="actions"><a class="btn ghost" href="/keep-shooting/">Learn more</a></div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <p class="kicker">Contact</p>
+        <h2>Say hello</h2>
+        <p>One address for every game on this site: player support, business, partnership and advertising enquiries.</p>
+        <a class="mail" href="mailto:osmankose85@gmail.com">osmankose85@gmail.com</a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
-  <div class="wrap foot-row">
-    <span>© 2026 Osman Kose</span>
-    <span><a href="/noslow/privacy.html">NOSLOW privacy</a> · <a href="/pendra/privacy.html">PENDRA privacy</a> · <a href="/lissaloop/privacy.html">Lissaloop privacy</a> · <a href="/keep-shooting/privacy.html">Keep Shooting privacy</a> ·<a href="/app-ads.txt">app-ads.txt</a></span>
+  <div class="wrap foot">
+    <span>© 2026</span>
+    <span class="links"><a href="/noslow/privacy.html">NOSLOW privacy</a><a href="/pendra/privacy.html">PENDRA privacy</a><a href="/lissaloop/privacy.html">Lissaloop privacy</a><a href="/keep-shooting/privacy.html">Keep Shooting privacy</a><a href="/app-ads.txt">app-ads.txt</a></span>
   </div>
 </footer>
 
+<script>
+(() => {
+  const c = document.getElementById('sky'), x = c.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w, h, dpr, stars = [], raf = 0;
+  function size() {
+    dpr = Math.min(devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight;
+    c.width = w * dpr; c.height = h * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(w * h / 5200); stars = [];
+    for (let i = 0; i < n; i++) stars.push({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.3 + .2, p: Math.random() * 6.28, s: Math.random() * .8 + .2, z: Math.random() });
+  }
+  function draw(t) {
+    x.clearRect(0, 0, w, h);
+    const off = scrollY;
+    for (const s of stars) {
+      x.globalAlpha = .35 + .65 * Math.abs(Math.sin(s.p + t * .0006 * s.s));
+      x.fillStyle = s.z > .85 ? '#FFE3A3' : '#DCD6FF';
+      x.beginPath(); x.arc(s.x, ((s.y - off * s.z * .25) % h + h) % h, s.r, 0, 6.283); x.fill();
+    }
+    if (!still && !document.hidden) raf = requestAnimationFrame(draw);
+  }
+  size(); draw(0);
+  addEventListener('resize', () => { size(); if (still) draw(0); });
+  if (still) addEventListener('scroll', () => draw(0), { passive: true });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !still) { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); } });
+})();
+</script>
 </body>
 </html>
