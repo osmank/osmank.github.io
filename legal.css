@@ -1,0 +1,35 @@
+/* Support and privacy pages, one layout for every game.
+   Hero (icon + title), a highlighted intro card, topic chips, then every topic in its own numbered card.
+   Typography and colours stay the page's own (--ink, --muted, --edge, --surface); --st-accent is the game's. */
+
+.lg{padding-top:36px}
+.lg-hero{display:flex;align-items:center;gap:20px;margin:0 0 26px}
+.lg-hero img{width:76px;height:76px;border-radius:19px;flex:none;
+  box-shadow:0 0 0 1px rgba(255,255,255,.12),0 14px 36px -10px var(--st-accent),0 0 34px -8px var(--st-accent)}
+.lg-hero h1{margin:0 !important;line-height:1.05}
+.lg-hero .sub{margin:8px 0 0 !important}
+
+.lg-intro{border-radius:18px;padding:22px 24px;margin:0 0 20px;
+  background:color-mix(in srgb,var(--st-accent) 9%,var(--surface));
+  border:1px solid color-mix(in srgb,var(--st-accent) 45%,transparent);
+  box-shadow:0 18px 40px -28px var(--st-accent)}
+.lg-intro > :first-child{margin-top:0 !important}
+.lg-intro > :last-child{margin-bottom:0 !important}
+.lg-intro h2{margin:0 0 8px !important}
+
+.lg-toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}
+.lg-toc a{display:inline-block;font-size:.8rem;line-height:1.3;padding:7px 13px;border-radius:999px;text-decoration:none;
+  border:1px solid var(--edge);color:var(--muted);background:color-mix(in srgb,var(--surface) 70%,transparent);transition:border-color .2s,color .2s}
+.lg-toc a:hover{color:var(--ink);border-color:var(--st-accent)}
+
+.lg-sec{background:var(--surface);border:1px solid var(--edge);border-radius:16px;padding:20px 22px;margin:0 0 12px;scroll-margin-top:20px}
+.lg-sec h2{display:flex;align-items:baseline;gap:12px;margin:0 0 10px !important;padding:0 !important;border:0 !important}
+.lg-n{flex:none;font-size:.7rem;font-weight:700;letter-spacing:.14em;color:var(--st-accent);font-variant-numeric:tabular-nums}
+.lg-sec > :last-child{margin-bottom:0 !important}
+.lg-sec ul,.lg-sec ol{margin-top:8px}
+
+@media (max-width:520px){
+  .lg-hero{gap:14px}
+  .lg-hero img{width:60px;height:60px;border-radius:15px}
+  .lg-intro,.lg-sec{padding:18px 16px}
+}

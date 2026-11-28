@@ -5,7 +5,7 @@
 
 .st-crumb{display:flex;align-items:center;gap:10px;min-width:0}
 .st-mark{font-family:"Unbounded",system-ui,sans-serif;font-weight:700;font-size:.72rem;letter-spacing:.2em;
-  text-transform:uppercase;text-decoration:none;color:var(--ink);white-space:nowrap}
+  text-decoration:none;color:var(--ink);white-space:nowrap}
 .st-mark i{font-style:normal;color:var(--st-accent)}
 .st-sep{color:var(--muted);opacity:.55;font-size:.8rem}
 .st-game{display:inline-flex;align-items:center;gap:8px;min-width:0;text-decoration:none;color:var(--muted);
