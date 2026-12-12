@@ -1,0 +1,12 @@
+{
+  "name": "Galaana Games",
+  "short_name": "Galaana",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#06040E",
+  "theme_color": "#06040E",
+  "icons": [
+    { "src": "/brand/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/brand/galaana-icon.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

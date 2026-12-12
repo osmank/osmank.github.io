@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /a2a.html
+Disallow: /ai-desenleri.html
+
+Sitemap: https://galaanagames.com/sitemap.xml

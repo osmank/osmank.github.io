@@ -14,9 +14,11 @@
 <meta property="og:image" content="https://galaanagames.com/brand/og.jpg">
 <link rel="icon" type="image/png" href="/brand/favicon-64.png">
 <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="canonical" href="https://galaanagames.com/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Galaana Games","url":"https://galaanagames.com/","logo":"https://galaanagames.com/brand/galaana-icon.png","email":"support@galaanagames.com","sameAs":["https://www.instagram.com/noslowgame/"]}</script>
+<link href="/fonts/unbounded-spacegrotesk-e94618.css" rel="stylesheet">
 <style>
   :root{
     --void:#06040E;
@@ -127,6 +129,9 @@
   @keyframes pulse{50%{opacity:.35}}
   .desc{margin-top:20px;color:var(--muted);font-size:1rem;max-width:56ch}
   .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .store-badge{display:inline-flex;border-radius:10px;transition:transform .2s, box-shadow .2s}
+  .store-badge img{display:block;height:46px;width:auto}
+  .store-badge:hover{transform:translateY(-2px);box-shadow:0 12px 36px -10px var(--accent)}
   .btn.store{background:#fff;color:#0A0713}
   .btn.store:hover{transform:translateY(-2px);box-shadow:0 12px 36px -10px var(--accent)}
   .btn.store svg{width:16px;height:16px}
@@ -143,6 +148,14 @@
   .soon-grid .desc{font-size:.93rem;margin-top:14px}
 
   /* ---------- contact ---------- */
+  .about{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+  .about p{color:#D9D3EA;max-width:56ch}
+  .about p + p{margin-top:12px}
+  .pillars{display:grid;gap:12px}
+  .pillar{border:1px solid var(--edge);border-radius:18px;padding:18px 20px;background:var(--surface)}
+  .pillar b{display:block;font-family:var(--display);font-size:.9rem;letter-spacing:-.01em;margin-bottom:4px}
+  .pillar span{color:var(--muted);font-size:.92rem}
+  @media (max-width:900px){.about{grid-template-columns:1fr;gap:24px}}
   .contact{position:relative;border-radius:28px;padding:48px 34px;text-align:center;overflow:hidden;border:1px solid var(--edge);
     background:radial-gradient(70% 120% at 50% 0%,rgba(139,123,255,.22),transparent 70%),var(--surface)}
   .contact h2{margin-bottom:14px}
@@ -188,6 +201,8 @@
     <nav aria-label="Main">
       <a href="#games">Games</a>
       <a class="opt" href="#soon">Coming soon</a>
+      <a class="opt" href="#about">About</a>
+      <a href="/press/">Press</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -236,7 +251,7 @@
             <p class="desc">A one-touch orbit game. Your ship circles a planet; one tap breaks it free in a straight line through the golden ring, and the next planet catches it. A new chapter with every update and a daily level everyone plays.</p>
             <div class="shots"><img src="/shots/noslow/1.jpg" alt="NOSLOW screenshot" width="540" height="1170" loading="lazy"><img src="/shots/noslow/2.jpg" alt="NOSLOW screenshot" width="540" height="1170" loading="lazy"><img src="/shots/noslow/3.jpg" alt="NOSLOW screenshot" width="540" height="1170" loading="lazy"></div>
             <div class="actions">
-              <a class="btn store" href="https://apps.apple.com/app/id6788125636"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>App Store</a>
+              <a class="store-badge" href="https://apps.apple.com/app/id6788125636"><img src="/brand/app-store-badge.svg" alt="Download on the App Store" width="144" height="48"></a>
               <a class="btn ghost" href="/noslow/">Learn more</a>
             </div>
           </div>
@@ -255,7 +270,7 @@
             <p class="desc">A one-tap arcade flyer across six cosmic zones. Fly with a crew of ten heroes, beat the bosses and rescue the lost crew.</p>
             <div class="shots"><img src="/shots/cosmos-jumper/1.jpg" alt="Cosmos Jumper screenshot" width="540" height="1170" loading="lazy"><img src="/shots/cosmos-jumper/2.jpg" alt="Cosmos Jumper screenshot" width="540" height="1170" loading="lazy"><img src="/shots/cosmos-jumper/3.jpg" alt="Cosmos Jumper screenshot" width="540" height="1170" loading="lazy"></div>
             <div class="actions">
-              <a class="btn store" href="https://apps.apple.com/app/id6763640635"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>App Store</a>
+              <a class="store-badge" href="https://apps.apple.com/app/id6763640635"><img src="/brand/app-store-badge.svg" alt="Download on the App Store" width="144" height="48"></a>
               <a class="btn ghost" href="/cosmos-jumper/">Learn more</a>
             </div>
           </div>
@@ -319,6 +334,24 @@
     </div>
   </section>
 
+  <section id="about">
+    <div class="wrap">
+      <p class="kicker">The studio</p>
+      <h2>About Galaana Games</h2>
+      <div class="about">
+        <div>
+          <p>Galaana Games is a one-person game studio from Turkey. Every game here is designed, coded and published by the same developer, from the first prototype to the last update.</p>
+          <p>The idea is always the same: find one mechanic that feels good in your thumb, then polish it until it shines. The games are free to download, and they keep growing with regular updates. Android versions are on the way.</p>
+        </div>
+        <div class="pillars">
+          <div class="pillar"><b>One mechanic</b><span>Easy to learn in a second, deep enough to master.</span></div>
+          <div class="pillar"><b>Made by hand</b><span>One developer, every detail tuned on a real phone.</span></div>
+          <div class="pillar"><b>Always updated</b><span>New chapters, levels and daily challenges keep coming.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="contact">
     <div class="wrap">
       <div class="contact">
@@ -334,7 +367,7 @@
 <footer>
   <div class="wrap foot">
     <span>© 2026 Galaana Games</span>
-    <span class="links"><a href="/noslow/privacy.html">NOSLOW privacy</a><a href="/cosmos-jumper/privacy.html">Cosmos Jumper privacy</a><a href="/pendra/privacy.html">PENDRA privacy</a><a href="/lissaloop/privacy.html">Lissaloop privacy</a><a href="/keep-shooting/privacy.html">Keep Shooting privacy</a></span>
+    <span class="links"><a href="/privacy.html">Privacy</a><a href="/press/">Press kit</a><a href="https://www.instagram.com/noslowgame/">Instagram</a></span>
   </div>
 </footer>
 

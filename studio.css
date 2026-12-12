@@ -42,3 +42,8 @@
   .st-shots::-webkit-scrollbar{display:none}
   .st-shots img{flex:0 0 62%;width:62%;min-width:0;scroll-snap-align:center;border-radius:16px}
 }
+
+/* official App Store badge (Apple marketing guidelines: unmodified) */
+.store-badge{display:inline-flex;align-items:center;border-radius:10px;transition:transform .2s}
+.store-badge img{display:block;height:48px;width:auto}
+.store-badge:hover{transform:translateY(-2px)}
