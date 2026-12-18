@@ -35,12 +35,12 @@
 
 /* real screenshots: three phones side by side, a swipeable strip on small screens */
 .st-shots{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:34px 0 10px}
-.st-shots img{display:block;width:100%;height:auto;aspect-ratio:540/1170;object-fit:cover;border-radius:20px;
+.st-shots img,.st-shots video{display:block;width:100%;height:auto;aspect-ratio:540/1170;object-fit:cover;border-radius:20px;
   box-shadow:0 0 0 1px rgba(127,127,127,.22),0 24px 48px -20px rgba(0,0,0,.65),0 0 46px -22px var(--st-accent)}
 @media (max-width:600px){
   .st-shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-left:-16px;margin-right:-16px;padding:0 16px 10px;scrollbar-width:none}
   .st-shots::-webkit-scrollbar{display:none}
-  .st-shots img{flex:0 0 62%;width:62%;min-width:0;scroll-snap-align:center;border-radius:16px}
+  .st-shots img,.st-shots video{flex:0 0 62%;width:62%;min-width:0;scroll-snap-align:center;border-radius:16px}
 }
 
 /* official App Store badge (Apple marketing guidelines: unmodified) */
