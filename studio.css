@@ -6,8 +6,8 @@
 .st-crumb{display:flex;align-items:center;gap:10px;min-width:0}
 .st-mark{font-family:"Unbounded",system-ui,sans-serif;font-weight:700;font-size:.72rem;letter-spacing:.2em;
   text-decoration:none;color:var(--ink);white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
-.st-mark img{width:20px;height:20px;flex:none}
-@media (max-width:480px){.st-mark i{display:none}.st-mark{letter-spacing:.14em}}
+.st-mark img{display:block;height:clamp(38px,3.6vw,46px);width:auto;flex:none;margin:-6px -4px -6px -8px}
+@media (max-width:480px){.st-mark img{height:34px}}
 .st-mark i{font-style:normal;color:var(--st-accent)}
 .st-sep{color:var(--muted);opacity:.55;font-size:.8rem}
 .st-game{display:inline-flex;align-items:center;gap:8px;min-width:0;text-decoration:none;color:var(--muted);
