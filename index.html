@@ -65,7 +65,10 @@
   .bar{display:flex;align-items:center;justify-content:space-between;gap:16px}
   .mark{font-family:var(--display);font-weight:700;font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
   .mark i{font-style:normal;color:var(--gold)}
-  .mark img{display:block;height:clamp(52px,4.6vw,66px);width:auto;margin:-10px 0 -10px -10px}
+  .mark{flex:none}
+  .mark img{display:block;height:clamp(52px,4.6vw,66px);width:auto;aspect-ratio:1198/297;max-width:none;margin:-10px 0 -10px -10px}
+  @media (max-width:420px){.mark img{height:44px}}
+  @media (max-width:350px){.mark img{height:36px}nav{gap:12px}}
   nav{display:flex;gap:22px;font-size:.9rem;color:var(--muted)}
   nav a{text-decoration:none;transition:color .2s;white-space:nowrap}
   nav a:hover{color:var(--ink)}
