@@ -12,8 +12,8 @@
 <link href="/pages.css" rel="stylesheet">
 <style>
   .lost{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
-  .lost img{width:120px;height:120px;margin-bottom:18px;animation:spin 14s linear infinite}
-  @keyframes spin{to{transform:rotate(360deg)}}
+  .lost img{width:180px;height:auto;margin-bottom:18px;transform-origin:50% 90%;animation:sway 4.5s ease-in-out infinite}
+  @keyframes sway{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
   @media (prefers-reduced-motion:reduce){.lost img{animation:none}}
   .lost .dl{justify-content:center}
 </style>
@@ -21,11 +21,11 @@
 <body>
 <header>
   <div class="wrap bar">
-    <a class="mark" href="/"><img src="/brand/galaana-logo.png" alt="Galaana Games" width="894" height="270"></a>
+    <a class="mark" href="/"><img src="/brand/galaana-logo.png" alt="Galaana Games" width="1198" height="297"></a>
   </div>
 </header>
 <main class="wrap lost">
-  <img src="/brand/galaana-icon.png" alt="" width="120" height="120">
+  <img src="/brand/galaana-wave.png" alt="" width="510" height="251">
   <p class="kicker">404</p>
   <h1>Lost in orbit</h1>
   <p class="muted">This page drifted off. Tap your way back.</p>
